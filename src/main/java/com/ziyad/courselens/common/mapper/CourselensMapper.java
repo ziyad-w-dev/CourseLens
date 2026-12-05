@@ -10,6 +10,7 @@ import com.ziyad.courselens.user.entity.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+// tells spring to put @Component in the impl class that will be generated
 @Mapper(componentModel = "spring")
 public interface CourselensMapper {
 

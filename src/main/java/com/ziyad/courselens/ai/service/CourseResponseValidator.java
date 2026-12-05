@@ -6,6 +6,7 @@ import com.ziyad.courselens.ai.dto.TopicAiResponse;
 import com.ziyad.courselens.ai.dto.TopicFocusAiResponse;
 import com.ziyad.courselens.common.domain.Track;
 import com.ziyad.courselens.common.exception.AiUnavailableException;
+import com.ziyad.courselens.common.exception.InvalidFileException;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -24,6 +25,11 @@ public class CourseResponseValidator {
     }
 
     public void validate(CourseAiResponse response){
+
+        if (response.getTopics() == null || response.getTopics().isEmpty()) {
+            throw new InvalidFileException("No course topics found in this file");
+        }
+
         //Check 1
         List<CourseFocusAiResponse> focuses = response.getCourseFocus();
         List<Track> courseTracks = new ArrayList<>();
