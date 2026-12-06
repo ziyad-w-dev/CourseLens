@@ -40,7 +40,8 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/**").authenticated()   // add
+                        .anyRequest().permitAll()
                 )
                 // Missing/expired/invalid token -> 401 (default would be 403), so the frontend can
                 // tell "session expired" apart from "logged in but not allowed" (still 403)
