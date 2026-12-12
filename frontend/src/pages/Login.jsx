@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { login } from '../api/endpoints';
 import { homePathFor, saveSession } from '../auth/session';
 import { AlertIcon, ClockIcon } from '../components/Icons';
+import { LogoMark } from '../components/Logo';
 import { LoginAside } from './AuthAside';
 import styles from './Auth.module.css';
 
@@ -37,6 +38,11 @@ export default function Login() {
 
       <main className={`${styles.main} ${styles.loginMain}`}>
         <form className={styles.loginCol} onSubmit={onSubmit}>
+          <div className={styles.mBrand}>
+            <LogoMark size={28} />
+            <span className={styles.mBrandName}>CourseLens</span>
+          </div>
+
           <div className={styles.tabs}>
             <Link to="/signup" className={styles.tab}>Sign up</Link>
             <span className={styles.tabActive}>Log in</span>

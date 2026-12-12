@@ -235,9 +235,29 @@
 .expired svg { flex-shrink: 0; }
 .expiredText { font-size: 14.5px; font-weight: 700; color: var(--warm-deep); }
 
+/* logo for narrow screens, where the side panel's own logo isn't shown */
+.mBrand { display: none; align-items: center; gap: 8px; }
+.mBrandName { font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+
 @media (max-width: 1100px) {
-  .aside { display: none; }
-  .main { padding: 40px 24px; }
+  .page { flex-direction: column; }
+  .mBrand { display: flex; }
+  .main { padding: 40px 24px; min-width: 0; }
+
+  /* side panel becomes a compact full-width block below the form */
+  .aside { order: 1; width: auto; padding: 32px 24px; gap: 24px; }
+  .asideBrand { display: none; }
+  .asideBody { gap: 20px; }
+  .asideTitle { font-size: 30px; }
+  .asideText { font-size: 15px; line-height: 1.55; }
+  .asideFoot { font-size: 12.5px; }
+  .example { padding: 16px; gap: 12px; }
+  .exampleHead { align-items: flex-start; gap: 12px; }
+  .exampleTitle { font-size: 14px; }
+  .exampleTrack { font-size: 13px; }
+  .exampleNote { font-size: 12.5px; }
+  .legendRow { padding: 12px 14px; }
+  .legendText { font-size: 13.5px; }
 }
 @media (max-width: 640px) {
   .grid, .tracks { grid-template-columns: 1fr; }

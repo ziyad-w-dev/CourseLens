@@ -4,6 +4,7 @@ import { register } from '../api/endpoints';
 import { saveSession, homePathFor } from '../auth/session';
 import { AlertIcon, ArrowRight, CheckIcon, ChevronDown, TrackIcon } from '../components/Icons';
 import { PROGRAMS, TRACKS, TRACK_ORDER } from '../lib/domain';
+import { LogoMark } from '../components/Logo';
 import { SignUpAside } from './AuthAside';
 import styles from './Auth.module.css';
 
@@ -47,6 +48,11 @@ export default function SignUp() {
       <SignUpAside />
 
       <form className={styles.main} onSubmit={onSubmit} noValidate={false}>
+        <div className={styles.mBrand}>
+          <LogoMark size={28} />
+          <span className={styles.mBrandName}>CourseLens</span>
+        </div>
+
         <div className={styles.tabs}>
           <span className={styles.tabActive}>Sign up</span>
           <Link to="/login" className={styles.tab}>Log in</Link>

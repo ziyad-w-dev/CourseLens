@@ -6,6 +6,7 @@ import { LogoMark } from '../components/Logo';
 import { useLogout } from '../components/StudentHeader';
 import headerStyles from '../components/Header.module.css';
 import { programName } from '../lib/domain';
+import { useIsMobile } from '../lib/useMediaQuery';
 import { formatDate, formatFileSize, initials, plural } from '../lib/format';
 import styles from './ProfDashboard.module.css';
 
@@ -19,6 +20,22 @@ const STEP_MS = 4000;
 function ProfHeader() {
   const session = getSession();
   const logout = useLogout();
+  const isMobile = useIsMobile();
+  if (isMobile) {
+    return (
+      <header className={headerStyles.mHeader}>
+        <div className={headerStyles.mBrand}>
+          <LogoMark size={28} />
+          <span className={headerStyles.mBrandName}>CourseLens</span>
+          <span className={headerStyles.profChip}>PROFESSOR</span>
+        </div>
+        <button type="button" onClick={logout} className={headerStyles.mLogout}>
+          <LogoutIcon size={16} color="#172033" />
+          Log out
+        </button>
+      </header>
+    );
+  }
   return (
     <header className={headerStyles.header}>
       <div className={headerStyles.profBrand}>
