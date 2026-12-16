@@ -2,7 +2,8 @@ package com.ziyad.courselens.user.service;
 
 import com.ziyad.courselens.common.exception.ResourceNotFoundException;
 import com.ziyad.courselens.common.mapper.CourselensMapper;
-import com.ziyad.courselens.user.dto.UpdateTrackProgramRequest;
+import com.ziyad.courselens.user.dto.UpdateProgramRequest;
+import com.ziyad.courselens.user.dto.UpdateTrackRequest;
 import com.ziyad.courselens.user.dto.UserProfileResponse;
 import com.ziyad.courselens.user.entity.User;
 import com.ziyad.courselens.user.repository.UserRepository;
@@ -23,37 +24,29 @@ public class UserService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
-    public UserProfileResponse getCurrentUser() {
-
-        // Step 1 - get email of loggedIn user
-        String email = SecurityContextHolder.getContext()
+    public User getCurrentUser() {
+        return (User) SecurityContextHolder.getContext()
                 .getAuthentication()
-                .getName();
+                .getPrincipal();
 
-        // Step 2 - find user in DB
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+    }
 
-        // Step 3 - map to DTO and return
+    public UserProfileResponse updateTrack(UpdateTrackRequest request) {
+
+        User user = getCurrentUser();
+
+        user.setTrack(request.getTrack());
+
+        userRepository.save(user);
         return mapper.toUserProfileResponse(user);
     }
 
-    public UserProfileResponse updateTrackAndProgram(UpdateTrackProgramRequest request) {
+    public UserProfileResponse updateProgram(UpdateProgramRequest request) {
 
-        // Step 1 - get email of loggedIn user
-        String email = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
+        User user = getCurrentUser();
 
-        // Step 2 - find user in DB
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
-
-        // Step 3 - update fields
-        user.setTrack(request.getTrack());
         user.setProgram(request.getProgram());
 
-        // Step 4 - save and return
         userRepository.save(user);
         return mapper.toUserProfileResponse(user);
     }

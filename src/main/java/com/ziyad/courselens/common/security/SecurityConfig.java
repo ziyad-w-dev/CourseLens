@@ -40,7 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
-                        .requestMatchers("/api/**").authenticated()   // add
+                        .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
                 )
                 // Missing/expired/invalid token -> 401 (default would be 403), so the frontend can
@@ -60,7 +60,7 @@ public class SecurityConfig {
                 "http://localhost:5173",   // Vite (React)
                 "http://localhost:3000"    // Create React App
         ));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS","PATCH"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setMaxAge(3600L); // browser caches the preflight result for an hour
 
