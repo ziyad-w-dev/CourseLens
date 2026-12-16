@@ -15,6 +15,13 @@ export function saveSession(authResponse) {
   localStorage.setItem(KEY, JSON.stringify(authResponse));
 }
 
+// Merge changed fields (e.g. { track } or { program }) into the saved session, keeping the token
+export function updateSession(patch) {
+  const next = { ...getSession(), ...patch };
+  saveSession(next);
+  return next;
+}
+
 export function clearSession() {
   localStorage.removeItem(KEY);
 }

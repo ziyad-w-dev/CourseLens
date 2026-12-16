@@ -61,6 +61,7 @@
   border-radius: var(--r-pill);
   font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
 }
 .trackPillSm .trackDot { width: 22px; height: 22px; }
 
@@ -147,13 +148,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
   text-decoration: none;
   color: var(--ink);
 }
 .mBrand:hover { color: var(--ink); }
 .mBrandName { font-family: var(--font-serif); font-size: 20px; font-weight: 600; }
 
-.mRight { display: flex; align-items: center; gap: 6px; }
+.mRight { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
 .mLogout {
   display: inline-flex;
@@ -170,23 +172,37 @@
   white-space: nowrap;
 }
 
-.mBack {
-  width: 44px;
-  height: 44px;
-  margin-left: -10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--r-sm);
-}
-
-.mCode { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--muted); }
-
-.mTrackCircle {
+/* short track pill in the phone header; the button gives it a 44px tap target */
+.mTrackBtn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* narrow phones (e.g. 360px): keep logo mark + track pill + "Log out" on one line by
+   hiding the wordmark visually (it stays as the home link's accessible name) */
+@media (max-width: 374px) {
+  .mBrandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* track pills and user block open the student settings dialog */
+.settingsBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
   border-radius: var(--r-pill);
 }
+.settingsBtn:hover { filter: brightness(0.97); }
+.settingsBtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

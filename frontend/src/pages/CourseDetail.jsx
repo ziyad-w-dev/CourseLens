@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getCourse } from '../api/endpoints';
 import { getSession } from '../auth/session';
@@ -10,13 +10,10 @@ import {
   CapIcon,
   ChevronRight,
   FlaskIcon,
-  LogoutIcon,
   SparkleIcon,
   TrackIcon,
 } from '../components/Icons';
-import { LogoMark } from '../components/Logo';
-import StudentHeader, { TrackPill, useLogout } from '../components/StudentHeader';
-import headerStyles from '../components/Header.module.css';
+import StudentHeader from '../components/StudentHeader';
 import { LEVELS, LEVEL_ORDER, programName, trackOf } from '../lib/domain';
 import { pad2, plural } from '../lib/format';
 import { useIsMobile } from '../lib/useMediaQuery';
@@ -35,6 +32,7 @@ function groupTopics(topics) {
 export function useCourse(courseId) {
   const [course, setCourse] = useState(null);
   const [error, setError] = useState(null);
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     let alive = true;
     setCourse(null);
@@ -45,8 +43,10 @@ export function useCourse(courseId) {
     return () => {
       alive = false;
     };
-  }, [courseId]);
-  return { course, error };
+  }, [courseId, version]);
+  // refetch, e.g. after the student changes track/program (the course content is personalized)
+  const reload = useCallback(() => setVersion((v) => v + 1), []);
+  return { course, error, reload };
 }
 
 const TILE_CLASS = { MASTER_IT: styles.tileMaster, APPLY_IT: styles.tileApply, KNOW_IT: styles.tileKnow };
@@ -54,7 +54,7 @@ const COUNT_KEY = { MASTER_IT: 'masterCount', APPLY_IT: 'applyCount', KNOW_IT: '
 
 export default function CourseDetail() {
   const { courseId } = useParams();
-  const { course, error } = useCourse(courseId);
+  const { course, error, reload } = useCourse(courseId);
   const isMobile = useIsMobile();
   const session = getSession();
   const track = trackOf(session?.track);
@@ -69,7 +69,7 @@ export default function CourseDetail() {
 
   return (
     <div className={styles.page}>
-      {isMobile ? <MobileHeader track={session?.track} /> : <StudentHeader />}
+      <StudentHeader onProfileChange={reload} />
       {isMobile ? (
         <main className={styles.mMain}>
           <Link to="/courses" className={styles.mBack}>
@@ -88,25 +88,6 @@ export default function CourseDetail() {
         </main>
       )}
     </div>
-  );
-}
-
-function MobileHeader({ track }) {
-  const logout = useLogout();
-  return (
-    <header className={headerStyles.mHeader}>
-      <Link to="/courses" className={headerStyles.mBrand}>
-        <LogoMark size={28} />
-        <span className={headerStyles.mBrandName}>CourseLens</span>
-      </Link>
-      <div className={headerStyles.mRight}>
-        <TrackPill track={track} short />
-        <button type="button" onClick={logout} className={headerStyles.mLogout}>
-          <LogoutIcon size={16} color="#172033" />
-          Log out
-        </button>
-      </div>
-    </header>
   );
 }
 

@@ -1,0 +1,109 @@
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(23, 32, 51, 0.18);
+}
+.dialog::backdrop { background: rgba(23, 32, 51, 0.45); }
+
+.form { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+
+.head { display: flex; flex-direction: column; gap: 6px; }
+.title { font-family: var(--font-serif); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.sub { font-size: 14px; color: var(--muted); }
+
+.label { padding: 0; font-size: 13px; font-weight: 700; }
+
+.fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.tracks { display: flex; flex-direction: column; gap: 8px; }
+
+.trackCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 40px 12px 12px;
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.trackCard:disabled { cursor: default; }
+
+.trackIcon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trackText { display: flex; flex-direction: column; gap: 2px; }
+.trackName { font-size: 14px; font-weight: 800; }
+.trackDesc { font-size: 12.5px; color: var(--muted); }
+
+.trackCheck {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.selectWrap { position: relative; }
+.select {
+  width: 100%;
+  height: 48px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.selectIcon { position: absolute; right: 14px; top: 15px; height: 18px; pointer-events: none; }
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--error-border);
+  border-radius: var(--r-sm);
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 700;
+}
+.error svg { flex-shrink: 0; margin-top: 1px; }
+
+.actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.btnLight,
+.btnDark {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btnLight { border: 1px solid var(--input-border); background: var(--surface); color: var(--ink); }
+.btnDark { border: 0; background: var(--ink); color: var(--ink-on-dark); }
+.btnLight:disabled,
+.btnDark:disabled { opacity: 0.55; cursor: default; }

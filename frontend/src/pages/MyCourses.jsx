@@ -95,7 +95,7 @@ export default function MyCourses() {
   if (courses && courses.length === 0) {
     return (
       <div className={styles.page}>
-        <StudentHeader current />
+        <StudentHeader current onProfileChange={load} />
         <main className={`${styles.main} ${styles.mainEmpty}`}>
           <div className={styles.intro}>
             <h1 className={styles.h1}>Welcome, {name}</h1>
@@ -134,7 +134,7 @@ export default function MyCourses() {
 
   return (
     <div className={styles.page}>
-      <StudentHeader current />
+      <StudentHeader current onProfileChange={load} />
       <main className={styles.main}>
         <div className={styles.top}>
           <div className={styles.intro}>

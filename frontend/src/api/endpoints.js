@@ -14,3 +14,7 @@ export function uploadCourse(file) {
   form.append('file', file);
   return request('/courses/upload', { method: 'POST', body: form });
 }
+
+// ---- user (UserController) — both return the UserProfileResponse ----
+export const updateMyTrack = (track) => request('/users/me/track', { method: 'PATCH', body: { track } });
+export const updateMyProgram = (program) => request('/users/me/program', { method: 'PATCH', body: { program } });

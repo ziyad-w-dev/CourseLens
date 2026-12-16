@@ -8,12 +8,9 @@ import {
   BulbIcon,
   DataIcon,
   FlaskIcon,
-  LogoutIcon,
   SparkleIcon,
-  TrackIcon,
 } from '../components/Icons';
-import StudentHeader, { useLogout } from '../components/StudentHeader';
-import headerStyles from '../components/Header.module.css';
+import StudentHeader from '../components/StudentHeader';
 import { LEVELS, LEVEL_SENTENCE, byPriority, trackOf } from '../lib/domain';
 import { plural } from '../lib/format';
 import { useIsMobile } from '../lib/useMediaQuery';
@@ -47,7 +44,7 @@ const hours = (n) => plural(n, 'hour');
 
 export default function TopicDetail() {
   const { courseId, topicId } = useParams();
-  const { course, error } = useCourse(courseId);
+  const { course, error, reload } = useCourse(courseId);
   const isMobile = useIsMobile();
   const session = getSession();
   const track = trackOf(session?.track);
@@ -59,8 +56,12 @@ export default function TopicDetail() {
   if (isMobile) {
     return (
       <div className={styles.page}>
-        <MobileHeader course={course} courseId={courseId} trackId={session?.track} />
+        <StudentHeader onProfileChange={reload} />
         <main className={styles.mMain}>
+          <Link to={`/courses/${courseId}`} className={styles.mBack}>
+            <ArrowLeft size={16} color="#586174" />
+            Back to {course?.title || 'course'}
+          </Link>
           {data ? (
             <MobileBody course={course} data={data} track={track} />
           ) : (
@@ -73,7 +74,7 @@ export default function TopicDetail() {
 
   return (
     <div className={styles.page}>
-      <StudentHeader />
+      <StudentHeader onProfileChange={reload} />
       <main className={styles.main}>
         <Link to={`/courses/${courseId}`} className={styles.back}>
           <ArrowLeft size={18} color="#172033" />
@@ -216,37 +217,6 @@ const CURRENT_DOT = {
   APPLY_IT: { background: 'var(--apply-bg)', borderColor: 'var(--apply-border)', color: 'var(--apply-fg)' },
   KNOW_IT: { background: 'var(--know-fg)', borderColor: 'var(--know-fg)', color: '#FFFFFF' },
 };
-
-function MobileHeader({ course, courseId, trackId }) {
-  const logout = useLogout();
-  const track = trackOf(trackId);
-  return (
-    <header className={headerStyles.mHeader}>
-      <Link
-        to={`/courses/${courseId}`}
-        aria-label={`Back to ${course?.title || 'course'}`}
-        className={headerStyles.mBack}
-      >
-        <ArrowLeft size={22} color="#172033" />
-      </Link>
-      <span className={headerStyles.mCode}>{course?.code}</span>
-      <div className={headerStyles.mRight}>
-        <button type="button" onClick={logout} className={headerStyles.mLogout} style={{ padding: '0 6px' }}>
-          <LogoutIcon size={16} color="#172033" />
-          Log out
-        </button>
-        <span
-          className={headerStyles.mTrackCircle}
-          style={{ background: track.color }}
-          aria-label={`${track.name} track`}
-          role="img"
-        >
-          <TrackIcon track={track.id} size={15} color="#FFFFFF" sw={2.2} />
-        </span>
-      </div>
-    </header>
-  );
-}
 
 function MobileBody({ course, data, track }) {
   const { topic, sameLevel, indexInLevel, next } = data;
