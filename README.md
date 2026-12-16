@@ -235,5 +235,5 @@ Browser ──HTTPS──► Caddy (Let's Encrypt) ──► Docker container �
 
 ## Author
 
-**Ziyad Al-Qasim**, Software Engineering student at the University of Hail
+**Ziyad Al-Qassim**, Software Engineering student at the University of Hail
 - LinkedIn: www.linkedin.com/in/ziyad-alqassim-4956b1395
