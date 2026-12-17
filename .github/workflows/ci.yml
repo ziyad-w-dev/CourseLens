@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -23,3 +23,46 @@ jobs:
 
       - name: Build and run tests
         run: ./mvnw -B clean verify
+
+  deploy:
+    # Runs only after build passes, and only on a push to main (not on PRs)
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ziyadwdev/courselens:latest
+            ziyadwdev/courselens:${{ github.sha }}
+
+      - name: Deploy on the VM
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            set -e
+            docker pull ziyadwdev/courselens:latest
+            docker stop courselens || true
+            docker rm courselens || true
+            docker run -d --name courselens \
+              -p 127.0.0.1:8080:8080 \
+              --env-file /home/azureuser/courselens.env \
+              --restart unless-stopped \
+              ziyadwdev/courselens:latest
+            docker image prune -f
